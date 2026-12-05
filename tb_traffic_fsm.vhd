@@ -52,7 +52,7 @@ begin
             state_code    => state_code
         );
 
-    -- Clock period 10 ns
+    -- Periode Clock 10 ns
     clk <= not clk after 5 ns;
 
     -- Simulasi tick 1 Hz dipercepat
@@ -66,7 +66,7 @@ begin
         wait for 10 ns;
     end process;
 
-    -- Pengujian Safety Interlock
+    -- Tes Safety Interlock
     safety_check : process
     begin
         wait until falling_edge(clk);
@@ -102,15 +102,15 @@ begin
     stimulus : process
     begin
 
-        -- TEST 1: Reset
+        -- TES 1: Reset
         rst <= '1';
         wait for 20 ns;
         rst <= '0';
 
-        -- TEST 2: Siklus normal
+        -- TES 2: Siklus normal
         wait for 3000 ns;
 
-        -- TEST 3: Emergency arah Utara
+        -- TES 3: Emergency arah Utara
         emerg_dir <= "00";
         emerg_req <= '1';
 
@@ -119,7 +119,7 @@ begin
 
         wait for 2000 ns;
 
-        -- TEST 4: Emergency arah Timur
+        -- TES 4: Emergency arah Timur
         emerg_dir <= "10";
         emerg_req <= '1';
 
@@ -128,7 +128,7 @@ begin
 
         wait for 2000 ns;
 
-        -- TEST 5: Emergency arah Selatan
+        -- TES 5: Emergency arah Selatan
         emerg_dir <= "01";
         emerg_req <= '1';
 
@@ -137,7 +137,7 @@ begin
 
         wait for 2000 ns;
 
-        -- TEST 6: Emergency arah Barat
+        -- TES 6: Emergency arah Barat
         emerg_dir <= "11";
         emerg_req <= '1';
 
@@ -146,7 +146,7 @@ begin
 
         wait for 2000 ns;
 
-        report "SEMUA SKENARIO SELESAI"
+        report "SEMUA SKENARIO PENGUJIAN SELESAI"
         severity note;
 
         wait;
